@@ -732,14 +732,14 @@ function openEventResultTarget(mode, name) {
 
 function openEventResultPicker(group) {
   const groups = group.event.resultGroups;
-  if (groups.length === 1 && groups[0].targets.length === 1) {
+  if (groups.length === 1 && groups[0].targets.length === 1 && Object.hasOwn(gymCounterModes, groups[0].mode)) {
     openEventResultTarget(groups[0].mode, groups[0].targets[0]);
     return;
   }
   const dialog = document.querySelector("#event-results-modal");
   const container = document.querySelector("#event-results-groups");
   document.querySelector("#event-results-name").textContent = group.name;
-  container.replaceChildren(...groups.map(({mode, label, targets, collapsed, note}) => {
+  container.replaceChildren(...groups.map(({mode, label, targets, collapsed, note, allowModeSelection}) => {
     const details = document.createElement("details");
     details.className = "event-results-group";
     details.open = !collapsed;
@@ -751,15 +751,33 @@ function openEventResultPicker(group) {
       description.textContent = note;
       details.append(description);
     }
+    const fixedMode = Object.hasOwn(gymCounterModes, mode) ? mode : null;
+    let modeSelect;
+    if (!fixedMode && allowModeSelection) {
+      const field = document.createElement("label");
+      field.className = "event-results-mode";
+      field.textContent = "記錄分類";
+      modeSelect = document.createElement("select");
+      modeSelect.append(new Option("請選擇分類", ""), ...Object.entries(gymCounterModes)
+        .map(([key, entry]) => new Option(entry.label, key)));
+      field.append(modeSelect);
+      details.append(field);
+    }
     const grid = document.createElement("div");
     grid.className = "event-results-grid";
     targets.forEach((name) => {
       const button = document.createElement("button");
       button.type = "button";
       button.textContent = name;
+      button.disabled = !fixedMode;
+      modeSelect?.addEventListener("change", () => {
+        button.disabled = !Object.hasOwn(gymCounterModes, modeSelect.value);
+      });
       button.addEventListener("click", () => {
+        const selectedMode = fixedMode || modeSelect?.value;
+        if (!Object.hasOwn(gymCounterModes, selectedMode)) return;
         dialog.close();
-        openEventResultTarget(mode, name);
+        openEventResultTarget(selectedMode, name);
       });
       grid.append(button);
     });

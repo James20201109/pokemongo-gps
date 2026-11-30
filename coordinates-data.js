@@ -1654,6 +1654,41 @@ window.coordinateLibraries = {
   ],
   "indonesia": [
     {
+      "region": "印尼限定 · 雅加達實體活動",
+      "name": "皮卡丘的印尼之旅・雅加達",
+      "shareId": "pikachus-indonesia-journey-jakarta-2026",
+      "event": {
+        "resultGroups": [
+          {
+            "label": "宣傳片亮相對象 · 取得方式待公告",
+            "note": "可手動選擇分類並記錄戰果。寶可夢能否在本次活動中取得、以及取得方式，仍以官方公告為準。",
+            "allowModeSelection": true,
+            "targets": ["印尼之旅・蠟染皮卡丘", "印尼之旅・伊布", "印尼之旅・美錄坦"]
+          }
+        ],
+        "periodLabel": "EVENT PERIOD / 雅加達當地日期",
+        "period": "2026 年 12 月 10 日～2027 年 1 月 3 日",
+        "startDate": "2026-12-10",
+        "endDate": "2027-01-03",
+        "description": "皮卡丘的印尼之旅將於雅加達 Central Park Mall 舉辦，與 Nintendo Switch／Switch 2 體驗活動同期。",
+        "detailLabel": "已確認的實體活動資訊",
+        "bullets": [
+          "地點：印尼雅加達 Central Park Mall，實體活動免費入場。",
+          "雅加達採 UTC+7，比台灣慢 1 小時；目前只收錄活動日期，不推定每日開始或結束時刻。"
+        ],
+        "notice": "下方座標為商場參考位置，非遊戲內指定點位。Pokémon GO 的寶可夢取得方式與活動加碼待官方公告。",
+        "sources": [
+          { "url": "https://asia-press.portal-pokemon.com/press-release/Proyek-Baru-di-Indonesia-Untuk-Tahun-Fiskal-2026-2027/", "label": "寶可夢公司官方公告" },
+          { "url": "https://www.nintendo.com/id/news/article/6pwdGEWh9oDzVKrROX5OqB", "label": "Nintendo 官方公告" },
+          { "url": "https://www.threads.com/share/BAYUSbkC-W", "label": "Threads 補充文獻" },
+          { "url": "https://www.openstreetmap.org/way/277664694", "label": "商場地圖參考" }
+        ]
+      },
+      "coordinates": [
+        { "name": "Central Park Mall", "area": "雅加達 · 商場參考位置｜UTC+7", "timezone": "Asia/Jakarta", "clockType": "local", "value": "-6.177360, 106.790540" }
+      ]
+    },
+    {
       "region": "印尼限定活動",
       "name": "荒野圖騰（Patterns of the Wild）",
       "event": {
