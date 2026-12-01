@@ -1677,7 +1677,8 @@ function nowEventItems() {
   return Object.entries(libraries).flatMap(([country, groups]) => {
     if (excludedCountries.has(country) || !Array.isArray(groups)) return [];
     return groups.flatMap((group) => {
-      if (!group.event || (country === "events" && isOtherEvent(group))) return [];
+      if (!group.event || (country !== "events" && libraries.events.includes(group))
+        || (country === "events" && isOtherEvent(group))) return [];
       const windows = eventWindows(group.event);
       if (!windows.length) return [];
       return windows.map((window) => ({

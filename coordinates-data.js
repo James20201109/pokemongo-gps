@@ -1695,27 +1695,42 @@ window.coordinateLibraries = {
       "event": {
         "resultGroups": [
           {
-            "label": "宣傳片亮相對象 · 取得方式待公告",
-            "note": "可手動選擇分類並記錄戰果。寶可夢能否在本次活動中取得、以及取得方式，仍以官方公告為準。",
-            "allowModeSelection": true,
-            "targets": ["印尼之旅・蠟染皮卡丘", "印尼之旅・伊布", "印尼之旅・美錄坦"]
+            "mode": "raid",
+            "label": "雅加達商場限定團體戰",
+            "targets": ["印尼之旅・蠟染皮卡丘", "印尼之旅・風速狗", "印尼之旅・椰蛋樹", "印尼之旅・暴鯉龍"]
+          },
+          {
+            "mode": "timedResearch",
+            "label": "限時調查",
+            "targets": ["印尼之旅・蠟染皮卡丘", "印尼之旅・美錄坦"]
           }
         ],
-        "periodLabel": "EVENT PERIOD / 雅加達當地日期",
-        "period": "2026 年 12 月 10 日～2027 年 1 月 3 日",
+        "periodLabel": "EVENT PERIOD / 印尼西部時間與台灣時間",
+        "period": "2026 年 12 月 10 日～20 日，每日印尼西部 10:00～20:00／台灣 11:00～21:00",
         "startDate": "2026-12-10",
-        "endDate": "2027-01-03",
-        "description": "皮卡丘的印尼之旅將於雅加達 Central Park Mall 舉辦，與 Nintendo Switch／Switch 2 體驗活動同期。",
-        "detailLabel": "已確認的實體活動資訊",
+        "endDate": "2026-12-20",
+        "periods": Array.from({length: 11}, (_, i) => ({
+          startDateTime: `2026-12-${10 + i}T10:00:00+07:00`,
+          endDateTime: `2026-12-${10 + i}T20:00:00+07:00`
+        })),
+        "description": "印尼限定遊戲活動包含野外遭遇、田野調查與限時調查。雅加達 Central Park Mall 1、2 另有現場限定團體戰及誘餌模組加碼。台灣時間僅供換算，不代表台灣可參加。",
+        "detailLabel": "遭遇、調查與現場加碼",
         "bullets": [
-          "地點：印尼雅加達 Central Park Mall，實體活動免費入場。",
-          "雅加達採 UTC+7，比台灣慢 1 小時；目前只收錄活動日期，不推定每日開始或結束時刻。"
+          "野外：蠟染襯衫皮卡丘、伊布、妙蛙種子、小火龍、傑尼龜、胖丁、走路草、可達鴨、卡比獸與迷你龍，均有機會遇見異色。捕捉皮卡丘或伊布可獲得 3 倍糖果。",
+          "限時調查：印尼西部 12/10 10:00～2027/1/3 23:59；台灣 12/10 11:00～2027/1/4 00:59。獎勵包括部分關都寶可夢、蠟染襯衫皮卡丘、美錄坦、XP 與特級對戰入場券。",
+          "田野調查：旋轉寶可補給站取得活動課題，可獲得獎勵或遇見活動寶可夢。",
+          "商場限定團體戰：蠟染襯衫皮卡丘、風速狗、椰蛋樹與暴鯉龍；均有異色機會，其中蠟染襯衫皮卡丘有機會帶雅加達地點背卡。時段與遊戲主活動相同。",
+          "商場的一般誘餌模組可吸引巴大蝶、比比鳥、特殊氣球飛翔皮卡丘、霸王花、喵喵、大食花、小火馬、呆呆獸、耿鬼、大鉗蟹與寶石海星。誘餌持續 2 小時，吸引異色的機率提高；拍照有機會觸發驚喜遭遇，每小時有一次補給氣球。",
+          "實體活動在雅加達 Central Park Mall 舉辦，當地日期 12/10～2027/1/3，與 Nintendo Switch／Switch 2 體驗活動同期。"
         ],
-        "notice": "下方座標為商場參考位置，非遊戲內指定點位。Pokémon GO 的寶可夢取得方式與活動加碼待官方公告。",
+        "notice": "12/20 結束的是每日遊戲活動與限定團體戰；限時調查和實體活動有各自的截止日期。下方座標為商場參考位置，非遊戲內指定點位。",
+        "images": [
+          { "src": "assets/Events/pikachus-indonesia-journey-2026.png", "alt": "皮卡丘的印尼之旅活動主視覺", "caption": "皮卡丘的印尼之旅 2026", "wide": true }
+        ],
         "sources": [
+          { "url": "https://pokemongo.com/zh-Hant/news/pikachus-indonesia-journey-2026", "label": "Pokémon GO 官方公告" },
           { "url": "https://asia-press.portal-pokemon.com/press-release/Proyek-Baru-di-Indonesia-Untuk-Tahun-Fiskal-2026-2027/", "label": "寶可夢公司官方公告" },
           { "url": "https://www.nintendo.com/id/news/article/6pwdGEWh9oDzVKrROX5OqB", "label": "Nintendo 官方公告" },
-          { "url": "https://www.threads.com/share/BAYUSbkC-W", "label": "Threads 補充文獻" },
           { "url": "https://www.openstreetmap.org/way/277664694", "label": "商場地圖參考" }
         ]
       },
@@ -3116,6 +3131,11 @@ window.coordinateLibraries = {
 })();
 
 // 國家分頁共用的活動資訊。
+// 兩個入口共用同一份活動資料，保留既有印尼座標分享連結。
+window.coordinateLibraries.events.unshift(window.coordinateLibraries.indonesia.find(
+  ({shareId}) => shareId === "pikachus-indonesia-journey-jakarta-2026"
+));
+
 window.coordinateEvents = {
   "uk": {
     "label": "UNITED KINGDOM / LIMITED EVENT",
