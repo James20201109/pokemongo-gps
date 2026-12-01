@@ -44,6 +44,41 @@ window.coordinateLibraries = {
   ],
   "events": [
     {
+      "region": "全球活動情報 · 團體戰日",
+      "name": "複製特別團體戰日",
+      "shareId": "clone-special-raid-day-2026",
+      "event": {
+        "category": "raid-day",
+        "scope": "global",
+        "periodLabel": "EVENT PERIOD / 台灣時間",
+        "period": "2026 年 12 月 19 日全天",
+        "startDate": "2026-12-19",
+        "endDate": "2026-12-19",
+        "startDateTime": "2026-12-19T00:00:00+08:00",
+        "endDateTime": "2026-12-19T23:59:59+08:00",
+        "description": "曾在 2019 年電影《寶可夢：超夢的逆襲：進化》亮相的裝甲超夢與四隻複製寶可夢，將回歸 Pokémon GO 團體戰。",
+        "detailLabel": "團體戰時段與免費入場券",
+        "bullets": [
+          "一星團體戰：複製皮卡丘；約 06:00～21:00，14:00～17:00 除外。",
+          "三星團體戰：複製妙蛙花、複製噴火龍、複製水箭龜；約 06:00～21:00，14:00～17:00 除外。",
+          "傳說團體戰：裝甲超夢；14:00～17:00。",
+          "12 月 19 日 00:00～23:59 旋轉道館轉盤，最多可免費領取 6 張團體戰入場券。"
+        ],
+        "notice": "本次活動不會出現異色裝甲超夢或異色複製寶可夢。",
+        "sourceUrl": "https://pokemongo.com/zh-Hant/news/clone-special-raid-day-2026",
+        "sourceLabel": "Pokémon GO 官方公告",
+        "resultGroups": [
+          { "mode": "raid", "label": "一星團體戰", "targets": ["複製皮卡丘"] },
+          { "mode": "raid", "label": "三星團體戰", "targets": ["複製妙蛙花", "複製噴火龍", "複製水箭龜"] },
+          { "mode": "raid", "label": "傳說團體戰", "targets": ["裝甲超夢"] }
+        ],
+        "images": [
+          { "src": "assets/Events/clone-special-raid-day-2026.png", "alt": "裝甲超夢與四隻複製寶可夢", "caption": "複製特別團體戰日", "wide": true }
+        ]
+      },
+      "coordinates": []
+    },
+    {
       "region": "全球活動情報 · 聯名活動",
       "name": "《Pokémon Champions》聯名活動",
       "shareId": "pokemon-champions-celebration-event-2026",
