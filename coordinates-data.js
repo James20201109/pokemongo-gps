@@ -44,6 +44,73 @@ window.coordinateLibraries = {
   ],
   "events": [
     {
+      "region": "全球活動情報 · 夢途漫漫",
+      "name": "熱帶樂園",
+      "shareId": "tropical-paradise-2026",
+      "event": {
+        "scope": "global",
+        "access": "free-with-optional-upgrade",
+        "periodLabel": "EVENT PERIOD / 台灣時間",
+        "period": "2026 年 12 月 1 日 10:00～12 月 7 日 20:00",
+        "startDate": "2026-12-01",
+        "endDate": "2026-12-07",
+        "startDateTime": "2026-12-01T10:00:00+08:00",
+        "endDateTime": "2026-12-07T20:00:00+08:00",
+        "description": "拳海參首度登場，可透過三星團體戰或活動 GO Pass 遇見，異色同步開放。",
+        "detailLabel": "團體戰與活動加碼",
+        "bullets": [
+          "一星團體戰：阿羅拉地鼠、輕飄飄（雌性與雄性）、沙丘娃；三星團體戰：拳海參。",
+          "超級呆殼獸開放提升至超級頂尖級，超級進化後可使用額外招式「潑冷水＋」。",
+          "活動 GO Pass 達 10 級可解鎖團體戰 XP 加倍；獎勵可領至台灣時間 12 月 9 日 20:00。"
+        ],
+        "notice": "戰果計算器只記團體戰；GO Pass 的拳海參遭遇請勿混入。",
+        "sourceUrl": "https://pokemongo.com/zh-Hant/news/tropical-paradise-2026",
+        "sourceLabel": "Pokémon GO 官方公告",
+        "images": [
+          { "src": "assets/Events/tropical-paradise-2026.png", "alt": "熱帶樂園主視覺：海灘上的拳海參", "caption": "熱帶樂園 2026 · 拳海參", "wide": true },
+          { "src": "assets/Events/tropical-paradise-shiny-pyukumuku-2026.png", "alt": "異色拳海參的遊戲截圖，CP 733", "caption": "異色拳海參 · 遊戲截圖", "wide": false }
+        ],
+        "resultGroups": [
+          { "mode": "raid", "label": "一星團體戰", "targets": ["阿羅拉地鼠", "輕飄飄（雌性）", "輕飄飄（雄性）", "沙丘娃"] },
+          { "mode": "raid", "label": "三星團體戰", "targets": ["拳海參"] }
+        ]
+      },
+      "coordinates": []
+    },
+    {
+      "region": "全球活動情報 · 夢途漫漫",
+      "name": "冬日假期",
+      "shareId": "winter-holiday-2026",
+      "event": {
+        "scope": "global",
+        "access": "free-with-optional-upgrade",
+        "periodLabel": "EVENT PERIOD / 台灣時間",
+        "period": "2026 年 12 月 22 日 10:00～12 月 28 日 20:00",
+        "startDate": "2026-12-22",
+        "endDate": "2026-12-28",
+        "startDateTime": "2026-12-22T10:00:00+08:00",
+        "endDateTime": "2026-12-28T20:00:00+08:00",
+        "description": "假日服飾蔓藤怪、巨蔓藤、帕底亞烏波與土王首次登場，異色小炭仔也首次開放。",
+        "detailLabel": "團體戰與活動加碼",
+        "bullets": [
+          "一星團體戰：假日服飾咚咚鼠、假日服飾毛辮羊、小炭仔。",
+          "三星團體戰：節慶裝飾樹才怪、假日服飾巨蔓藤、節慶裝飾蟲電寶、假日服飾土王。",
+          "超級冰鬼護開放提升至超級頂尖級，超級進化後可使用額外招式「冰凍光束＋」。",
+          "活動 GO Pass 達 1 級可解鎖孵蛋距離減半，達 20 級可解鎖團體戰 XP 1.5 倍；獎勵可領至台灣時間 12 月 30 日 20:00。"
+        ],
+        "sourceUrl": "https://pokemongo.com/zh-Hant/news/winter-holiday-2026",
+        "sourceLabel": "Pokémon GO 官方公告",
+        "images": [
+          { "src": "assets/Events/winter-holiday-2026.png", "alt": "冬日假期主視覺：假日服飾蔓藤怪、巨蔓藤、帕底亞烏波、土王與小炭仔", "caption": "冬日假期 2026", "wide": true }
+        ],
+        "resultGroups": [
+          { "mode": "raid", "label": "一星團體戰", "targets": ["假日服飾咚咚鼠", "假日服飾毛辮羊", "小炭仔"] },
+          { "mode": "raid", "label": "三星團體戰", "targets": ["節慶裝飾樹才怪", "假日服飾巨蔓藤", "節慶裝飾蟲電寶", "假日服飾土王"] }
+        ]
+      },
+      "coordinates": []
+    },
+    {
       "region": "全球活動情報 · 團體戰日",
       "name": "複製特別團體戰日",
       "shareId": "clone-special-raid-day-2026",
