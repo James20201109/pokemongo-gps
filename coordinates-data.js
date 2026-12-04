@@ -44,6 +44,37 @@ window.coordinateLibraries = {
   ],
   "events": [
     {
+      "region": "全球活動情報 · 孵化日",
+      "name": "叮叮噹，「鈴鐺響孵化日」的樂音多響亮！",
+      "shareId": "chingling-hatch-day-2026",
+      "event": {
+        "category": "hatch-day",
+        "scope": "global",
+        "periodLabel": "EVENT PERIOD / 台灣時間",
+        "period": "2026 年 12 月 26 日 11:00～17:00",
+        "startDate": "2026-12-26",
+        "endDate": "2026-12-26",
+        "startDateTime": "2026-12-26T11:00:00+08:00",
+        "endDateTime": "2026-12-26T17:00:00+08:00",
+        "description": "活動期間，從 2 公里蛋孵出鈴鐺響的機率提高，也更有機會孵出異色鈴鐺響。",
+        "detailLabel": "活動獎勵加碼",
+        "bullets": [
+          "孵化寶可夢獲得的糖果加倍。",
+          "孵蛋所需的行走距離減半。",
+          "孵出異色鈴鐺響的機率提高。",
+          "旋轉寶可補給站時，取得 2 公里蛋的機率提高。"
+        ],
+        "notice": "孵化糖果加倍與孵蛋距離減半，不與 GO Pass 或其他活動的加碼疊加。",
+        "sourceUrl": "https://pokemongo.com/zh-Hant/news/chingling-hatch-day-2026",
+        "sourceLabel": "Pokémon GO 官方公告",
+        "images": [
+          { "src": "assets/Events/chingling-hatch-day-2026.png", "alt": "鈴鐺響孵化日活動海報", "caption": "鈴鐺響孵化日 · 活動海報" },
+          { "src": "assets/Events/chingling-hatch-day-reference.png", "alt": "鈴鐺響 CP 557 的遊戲截圖", "caption": "鈴鐺響 · 過往遊戲截圖（非本次活動戰果）" }
+        ]
+      },
+      "coordinates": []
+    },
+    {
       "region": "全球活動情報 · 夢途漫漫",
       "name": "熱帶樂園",
       "shareId": "tropical-paradise-2026",
