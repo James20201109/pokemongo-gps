@@ -2070,6 +2070,7 @@ window.coordinateLibraries = {
     {
       "region": "北海道・東北",
       "name": "山形",
+      "referenceImage": "assets/Japan/yamagata-reference.png",
       "coordinates": [
         "38.248477, 140.325854",
         "38.611083, 140.169653",

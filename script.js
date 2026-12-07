@@ -2384,7 +2384,11 @@ function render() {
     }];
     const resultControl = resultGroups?.length
       ? `<button class="other-event-toggle group-record-result" type="button" aria-haspopup="dialog">${group.event && eventNewsStatus(group.event) === "expired" ? "補記戰果" : "記錄戰果"}</button>` : "";
-    section.innerHTML = `<header>${region}${groupStamp}<h3>${group.name}</h3>${collapseControl}${favoriteControl}${shareControl}${resultControl}${otherControl}${groupSource}<b>${matches.length.toString().padStart(2, "0")}</b></header>`;
+    const hasGroupImage = group.referenceImage || group.event?.images?.some((image) => image.src)
+      || group.event?.image || (group.coordinates || []).some((coordinate) => coordinate?.image);
+    const imageHint = activeCountry === "japan" && hasGroupImage
+      ? ' <span role="img" aria-label="有圖片" title="有圖片">🖼️</span>' : "";
+    section.innerHTML = `<header>${region}${groupStamp}<h3>${group.name}${imageHint}</h3>${collapseControl}${favoriteControl}${shareControl}${resultControl}${otherControl}${groupSource}<b>${matches.length.toString().padStart(2, "0")}</b></header>`;
     section.querySelector(".group-record-result")?.addEventListener("click", () => openEventResultPicker({name: group.name, event: {resultGroups}}));
     section.querySelector(".group-move-event")?.addEventListener("click", () => {
       if (otherEvent) otherEventIds.delete(groupShareId);
@@ -2484,6 +2488,23 @@ function render() {
       }));
       eventInfo.hidden = collapsible && !expanded;
       section.appendChild(eventInfo);
+    }
+    if (group.referenceImage && expanded) {
+      const gallery = document.createElement("div");
+      gallery.className = "event-image-gallery";
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "event-image-trigger";
+      const image = document.createElement("img");
+      image.src = group.referenceImage;
+      image.alt = `${group.name}參考圖`;
+      image.loading = "lazy";
+      const label = document.createElement("span");
+      label.textContent = "點擊放大參考圖";
+      button.append(image, label);
+      button.addEventListener("click", () => openImageModal(group.referenceImage, image.alt, image.alt));
+      gallery.append(button);
+      section.append(gallery);
     }
     if (matches.length) {
       const grid = document.createElement("div");
