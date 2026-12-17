@@ -496,7 +496,172 @@ function saveGymCounter() {
   }
 }
 
+function gymTransferRows(state) {
+  const keys = Object.keys(gymCounterLabels);
+  return Object.entries(state.modes).flatMap(([mode, group]) => group.targets.flatMap((target) => {
+    const counts = Object.fromEntries(keys.map((key) => [
+      key, target.counter[key]
+    ]));
+    if (!keys.some((key) => counts[key])) return [];
+    return [{mode, name: target.name, counts}];
+  }));
+}
+
+function gymTransferPlan(file) {
+  const keys = Object.keys(gymCounterLabels);
+  if (file?.format !== "geo-pulse-result-transfer" || file.version !== 1 ||
+      !Array.isArray(file.rows) || file.rows.length > 5000) throw new Error("檔案格式不正確。");
+  const plan = [];
+  for (const row of file.rows) {
+    if (!row || !Object.hasOwn(gymCounterModes, row.mode) ||
+        typeof row.name !== "string" || !row.name.trim() || row.name.length > 80 ||
+        !keys.every((key) => Number.isSafeInteger(row.counts?.[key]) && row.counts[key] >= 0)) throw new Error("檔案包含無效紀錄。");
+    if (keys.some((key) => row.counts[key])) plan.push({mode:row.mode, name:row.name, delta:row.counts});
+  }
+  return plan;
+}
+
+function applyGymTransfer(state, plan) {
+  for (const {mode, name, delta} of plan) {
+    const group = state.modes[mode];
+    let target = group.targets.find((item) => item.name === name);
+    if (!target) {
+      target = {name, counter: createEmptyGymCounterMode()};
+      group.targets.push(target);
+    }
+    for (const key of Object.keys(gymCounterLabels)) {
+      const next = target.counter[key] + delta[key];
+      if (!Number.isSafeInteger(next)) throw new Error("累加後超出安全數值範圍。");
+      target.counter[key] = next;
+    }
+  }
+}
+
+function setupGymTransfer() {
+  const get = (suffix) => document.querySelector("#gym-counter-transfer" + suffix);
+  const dialog = get(""), status = get("-status");
+  const preview = get("-preview"), confirm = get("-apply");
+  const textBox = get("-text");
+  const all = get("-all"), groups = get("-groups"), copy = get("-copy");
+  let exportChoices = [];
+  const exportText = () => {
+    const rows = exportChoices.filter(({box}) => box.checked).map(({row}) => row);
+    if (!rows.length) throw new Error("請先勾選要複製的戰果。");
+    return JSON.stringify({format:"geo-pulse-result-transfer", version:1, rows});
+  };
+  const total = (counts) => gymCounterTotalKeys.reduce((sum, key) => sum + (counts?.[key] || 0), 0);
+  function updateExportSelection() {
+    const selected = exportChoices.filter(({box}) => box.checked).length;
+    all.disabled = !exportChoices.length;
+    all.checked = selected > 0 && selected === exportChoices.length;
+    all.indeterminate = selected > 0 && selected < exportChoices.length;
+    copy.disabled = selected === 0;
+  }
+  function renderExportChoices(rows) {
+    groups.replaceChildren();
+    exportChoices = [];
+    for (const [mode, {label}] of Object.entries(gymCounterModes)) {
+      const field = document.createElement("fieldset");
+      field.className = "event-results-group";
+      const heading = document.createElement("legend");
+      const entries = rows.filter((row) => row.mode === mode);
+      heading.textContent = `${label}（${entries.length}）`;
+      field.append(heading);
+      if (!entries.length) field.append("目前沒有戰果");
+      for (const row of entries) {
+        const wrapper = document.createElement("div");
+        const item = document.createElement("label");
+        const box = document.createElement("input");
+        box.type = "checkbox";
+        box.checked = mode === gymCounter.activeMode && row.name === gymCounter.modes[mode].selected;
+        box.addEventListener("change", updateExportSelection);
+        item.append(box, ` ${row.name} · ${total(row.counts)} 場${row.counts.perfectIv ? ` · IV100 ×${row.counts.perfectIv}` : ""}`);
+        wrapper.append(item);
+        field.append(wrapper);
+        exportChoices.push({box, row});
+      }
+      groups.append(field);
+    }
+    updateExportSelection();
+  }
+  all.addEventListener("change", () => {
+    exportChoices.forEach(({box}) => { box.checked = all.checked; });
+    updateExportSelection();
+  });
+  let pending = null;
+  function updateConfirm() {
+    confirm.disabled = !pending && !textBox.value.trim();
+    confirm.textContent = pending ? "確認累加" : "預覽後累加";
+  }
+  function clearPreview() {
+    pending = null;
+    preview.replaceChildren();
+    updateConfirm();
+  }
+  get("-open").addEventListener("click", () => {
+    const rows = gymTransferRows(gymCounter);
+    if (!rows.length) return;
+    renderExportChoices(rows);
+    textBox.value = "";
+    clearPreview();
+    status.textContent = "";
+    dialog.showModal();
+  });
+  get("-copy").addEventListener("click", async () => {
+    try {
+      await copyText(exportText(), "跨裝置戰果字串", dialog);
+      status.textContent = "已複製戰果字串。";
+    } catch (error) { status.textContent = error.message || "無法複製戰果字串。"; }
+  });
+  textBox.addEventListener("input", () => { clearPreview(); status.textContent = ""; });
+  get("-read").addEventListener("click", () => previewTransfer(textBox.value));
+  function previewTransfer(raw) {
+    clearPreview();
+    try {
+      if (raw.length > 4000000) throw new Error("戰果資料太大。");
+      let parsed;
+      try { parsed = JSON.parse(raw.trim()); } catch { throw new Error("請貼上完整的戰果字串。"); }
+      const plan = gymTransferPlan(parsed);
+      const staged = JSON.parse(JSON.stringify(gymCounter));
+      applyGymTransfer(staged, plan);
+      const running = new Map();
+      for (const {mode, name, delta} of plan) {
+        const key = JSON.stringify([mode, name]);
+        const before = running.get(key) ?? total(gymCounter.modes[mode].targets.find((target) => target.name === name)?.counter);
+        const after = before + total(delta);
+        running.set(key, after);
+        const row = document.createElement("li");
+        row.textContent = `${gymCounterModes[mode].label}・${name}：${before} ＋ ${total(delta)} ＝ ${after} 場${delta.perfectIv ? `（IV100 ＋${delta.perfectIv}）` : ""}`;
+        preview.append(row);
+      }
+      pending = plan.length ? parsed : null;
+      updateConfirm();
+      status.textContent = pending ? "請確認下列累加內容；同一份可重複累加。" : "這份資料沒有可累加的戰果。";
+    } catch (error) { status.textContent = error.message || "無法讀取戰果。"; }
+  }
+  dialog.addEventListener("close", clearPreview);
+  confirm.addEventListener("click", () => {
+    if (!pending) {
+      previewTransfer(textBox.value);
+      return;
+    }
+    try {
+      const plan = gymTransferPlan(pending);
+      const staged = JSON.parse(JSON.stringify(gymCounter));
+      applyGymTransfer(staged, plan);
+      localStorage.setItem(gymCounterStorageKey, JSON.stringify(staged));
+      Object.assign(gymCounter, staged);
+      renderExportChoices(gymTransferRows(gymCounter));
+      textBox.value = "";
+      clearPreview();
+      status.textContent = "已累加戰果，原有紀錄已保留。";
+      renderGymCounter("已匯入並累加戰果");
+    } catch { status.textContent = "匯入失敗，原有紀錄未變更。"; }
+  });
+}
+
 function renderGymCounter(message = "") {
+  document.querySelector("#gym-counter-transfer-open").disabled = !gymTransferRows(gymCounter).length;
   const counter = activeGymCounter();
   const group = gymCounter.modes[gymCounter.activeMode];
   const select = elements.gymCounterTarget;
@@ -863,7 +1028,9 @@ function resetAllGymCounters() {
     return;
   }
   for (const group of Object.values(gymCounter.modes)) {
-    for (const target of group.targets) target.counter = createEmptyGymCounterMode();
+    for (const target of group.targets) {
+      target.counter = createEmptyGymCounterMode();
+    }
   }
   disarmGymCounterReset();
   disarmGymCounterResetAll();
@@ -2974,6 +3141,7 @@ document.querySelector("#raid-light-form").addEventListener("submit", (event) =>
   render();
   elements.library.querySelector(".raid-light-open")?.focus();
 });
+setupGymTransfer();
 elements.gymCounterCopyCurrent.addEventListener("click", () => openGymCounterCopyDialog(false));
 elements.gymCounterCopyAll.addEventListener("click", () => openGymCounterCopyDialog(true));
 elements.gymCounterReset.addEventListener("click", resetGymCounter);

@@ -286,6 +286,7 @@
         <li><strong>12/5 14:00–17:00</strong><span>超極巨化千面避役極巨對戰日</span></li>
         <li><strong>12/8 10:00～12/14 20:00</strong><span>《Pokémon Champions》聯名活動</span></li>
         <li><strong>12/12、12/13 各 14:00–17:00</strong><span>12 月社群日</span></li>
+        <li><strong>印尼之旅・2 張綠券</strong><span>查亞普拉，巴布亞省：-2.5310356, 140.72157。截圖推算約 2027/1/19，與官方台灣時間 1/4 00:59 不同，以遊戲內倒數為準。<a class="event-source" href="?tab=events&amp;group=pikachus-indonesia-journey-jakarta-2026">查看活動與截圖</a></span></li>
       </ul>
       <div class="event-image-gallery monthly-highlights-images">
         <button class="event-image-trigger" type="button" aria-label="放大整月行程">
@@ -455,6 +456,7 @@
       <div class="gym-counter-share-actions" aria-label="複製戰果統計">
         <button id="gym-counter-copy-current" type="button">複製目前對象</button>
         <button id="gym-counter-copy-all" type="button">複製全部分類</button>
+        <button id="gym-counter-transfer-open" type="button" disabled>跨裝置轉移戰果</button>
       </div>
       <div class="gym-counter-actions">
         <button id="gym-counter-undo" type="button">復原上一步</button>
@@ -514,7 +516,7 @@
       </form>
     </div>
   </dialog>
-  <script src="coordinates-data.js?v=20261207-1"></script>
+  <script src="coordinates-data.js?v=20261217-4"></script>
   <script src="friends-data.js?v=20261007-1"></script>
   <script src="assets/vendor/qrious-4.0.2.min.js"></script>
   <dialog class="filter-modal monthly-highlights-modal" id="raid-light-modal" aria-labelledby="raid-light-title">
@@ -559,6 +561,29 @@
       <div id="event-results-groups"></div>
     </div>
   </dialog>
-  <script src="script.js?v=20261207-2"></script>
+  <dialog class="filter-modal gym-counter-modal" id="gym-counter-transfer" aria-labelledby="gym-counter-transfer-title">
+    <div class="filter-modal-panel">
+      <form method="dialog"><button class="filter-modal-close" aria-label="關閉戰果轉移">×</button></form>
+      <h2 id="gym-counter-transfer-title">跨裝置轉移戰果</h2>
+      <p class="filter-modal-note">每次確認都會累加整份戰果，包括重複匯入同一份。匯出不會清除本機紀錄。</p>
+      <fieldset class="event-results-group">
+        <legend>選擇要複製的戰果</legend>
+        <label><input id="gym-counter-transfer-all" type="checkbox"> 全選</label>
+        <div id="gym-counter-transfer-groups"></div>
+      </fieldset>
+      <div class="gym-counter-share-actions">
+        <button id="gym-counter-transfer-copy" type="button">複製所選戰果字串</button>
+        <button id="gym-counter-transfer-read" type="button">預覽貼上的字串</button>
+      </div>
+      <p><label for="gym-counter-transfer-text">貼上戰果字串</label></p>
+      <textarea id="gym-counter-transfer-text" rows="4" spellcheck="false" style="width:100%;box-sizing:border-box"></textarea>
+      <p id="gym-counter-transfer-status" role="status"></p>
+      <ul id="gym-counter-transfer-preview"></ul>
+      <div class="gym-counter-share-actions">
+        <button id="gym-counter-transfer-apply" type="button" disabled>預覽後累加</button>
+      </div>
+    </div>
+  </dialog>
+  <script src="script.js?v=20261211-6"></script>
 </body>
 </html>

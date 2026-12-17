@@ -44,6 +44,28 @@ window.coordinateLibraries = {
   ],
   "events": [
     {
+      "region": "美國限定 · NFL 聯名",
+      "name": "Pokémon GO × NFL：印第安納波利斯小馬隊",
+      "shareId": "colts-pokemon-go-2027",
+      "event": {
+        "periodLabel": "EVENT PERIOD / 暫定賽程",
+        "period": "印第安納波利斯 2027/1/9 或 1/10 13:00；台灣 1/10 或 1/11 02:00（暫定）",
+        "startDate": "2027-01-09",
+        "endDate": "2027-01-11",
+        "description": "印第安納波利斯小馬隊對傑克森維爾美洲虎隊，於盧卡斯石油體育場舉行。",
+        "detailLabel": "現場內容",
+        "bullets": ["小馬隊已確認現場有寶可補給站、道館與團體戰。"],
+        "notice": "13:00 為聯名票頁暫列時間，正式賽程仍待確認。體育場地點背卡皮卡丘未獲官方確認。",
+        "sources": [
+          { "url": "https://www.colts.com/tickets/single-game/pokemon-pack", "label": "小馬隊聯名公告" },
+          { "url": "https://www.threads.com/share/Dkd1MyhJt", "label": "Threads 補充文獻" }
+        ]
+      },
+      "coordinates": [
+        { "name": "盧卡斯石油體育場", "area": "美國印第安納州 · 印第安納波利斯", "timezone": "America/Indiana/Indianapolis", "clockType": "local", "value": "39.76005, -86.16385" }
+      ]
+    },
+    {
       "region": "全球活動情報 · 孵化日",
       "name": "叮叮噹，「鈴鐺響孵化日」的樂音多響亮！",
       "shareId": "chingling-hatch-day-2026",
@@ -228,7 +250,7 @@ window.coordinateLibraries = {
         "scope": "global",
         "access": "free-with-optional-upgrade",
         "periodLabel": "EVENT PERIOD / 台灣時間",
-        "period": "2026 年 12 月 5 日 14:00～17:00",
+        "period": "原場次：2026 年 12 月 5 日 14:00～17:00（台灣）；補辦：2027 年 1 月 17 日（受影響地區，時段待公告）",
         "startDate": "2026-12-05",
         "endDate": "2026-12-05",
         "startDateTime": "2026-12-05T14:00:00+08:00",
@@ -238,7 +260,8 @@ window.coordinateLibraries = {
         "bullets": [
           "活動期間，所有能量點都會出現超極巨化對戰；能量點刷新更頻繁，地圖也會出現額外能量點。",
           "每日極巨粒子蒐集上限為 1,600，從能量點取得的極巨粒子為 8 倍。",
-          "遠距團體戰參與上限提高至 20 次：台灣時間 12 月 5 日 08:00～12 月 6 日 12:00。"
+          "遠距團體戰參與上限提高至 20 次：台灣時間 12 月 5 日 08:00～12 月 6 日 12:00。",
+          "補辦消息：據 Scopely Explore Support、TrainersGO 的轉述，12 月 5 日亞太部分地區因錯誤而減少能量點，受影響地區預計於 2027 年 1 月 17 日（日）補辦。台灣是否在列、場次時段與加碼內容仍待官方確認；上述加碼為原場次資訊。"
         ],
         "sourceUrl": "https://pokemongo.com/zh-Hant/news/gigantamax-inteleon-max-battle-day-2026",
         "sourceLabel": "Pokémon GO 活動官網",
@@ -1816,24 +1839,28 @@ window.coordinateLibraries = {
         "bullets": [
           "野外：蠟染襯衫皮卡丘、伊布、妙蛙種子、小火龍、傑尼龜、胖丁、走路草、可達鴨、卡比獸與迷你龍，均有機會遇見異色。捕捉皮卡丘或伊布可獲得 3 倍糖果。",
           "限時調查：印尼西部 12/10 10:00～2027/1/3 23:59；台灣 12/10 11:00～2027/1/4 00:59。獎勵包括部分關都寶可夢、蠟染襯衫皮卡丘、美錄坦、XP 與特級對戰入場券。",
+          "社群回報：印尼巴布亞省查亞普拉（Jayapura）的參考點位為 -2.5310356, 140.72157。截圖顯示限時調查第 1／5 階段獎勵有 2 張特級對戰入場券；以 2026/12/10 加上畫面倒數 40 天 2 小時，約為 2027/1/19，與上述官方期限不同，請以遊戲內實際倒數為準。",
           "田野調查：旋轉寶可補給站取得活動課題，可獲得獎勵或遇見活動寶可夢。",
           "商場限定團體戰：蠟染襯衫皮卡丘、風速狗、椰蛋樹與暴鯉龍；均有異色機會，其中蠟染襯衫皮卡丘有機會帶雅加達地點背卡。時段與遊戲主活動相同。",
           "商場的一般誘餌模組可吸引巴大蝶、比比鳥、特殊氣球飛翔皮卡丘、霸王花、喵喵、大食花、小火馬、呆呆獸、耿鬼、大鉗蟹與寶石海星。誘餌持續 2 小時，吸引異色的機率提高；拍照有機會觸發驚喜遭遇，每小時有一次補給氣球。",
           "實體活動在雅加達 Central Park Mall 舉辦，當地日期 12/10～2027/1/3，與 Nintendo Switch／Switch 2 體驗活動同期。"
         ],
-        "notice": "12/20 結束的是每日遊戲活動與限定團體戰；限時調查和實體活動有各自的截止日期。下方座標為商場參考位置，非遊戲內指定點位。",
+        "notice": "<strong style='color:#ffbf60'>背卡變更：商場限定團體戰的蠟染襯衫皮卡丘，原本必定附帶雅加達地點背卡，現已改為隨機取得，不再保證。</strong><br>12/20 結束的是每日遊戲活動與限定團體戰；限時調查和實體活動有各自的截止日期。商場與查亞普拉座標皆為參考，查亞普拉不是雅加達限定團體戰會場。",
         "images": [
-          { "src": "assets/Events/pikachus-indonesia-journey-2026.png", "alt": "皮卡丘的印尼之旅活動主視覺", "caption": "皮卡丘的印尼之旅 2026", "wide": true }
+          { "src": "assets/Events/pikachus-indonesia-journey-2026.png", "alt": "皮卡丘的印尼之旅活動主視覺", "caption": "皮卡丘的印尼之旅 2026", "wide": true },
+          { "src": "assets/Events/indonesia-journey-two-passes.png", "alt": "限時調查第 1 階段顯示兩張特級對戰入場券", "caption": "查亞普拉・限時調查獎勵（社群回報）" }
         ],
         "sources": [
           { "url": "https://pokemongo.com/zh-Hant/news/pikachus-indonesia-journey-2026", "label": "Pokémon GO 官方公告" },
+          { "url": "https://www.threads.com/@cd._6102/post/DgwDtvJEucU/media", "label": "查亞普拉獎勵回報" },
           { "url": "https://asia-press.portal-pokemon.com/press-release/Proyek-Baru-di-Indonesia-Untuk-Tahun-Fiskal-2026-2027/", "label": "寶可夢公司官方公告" },
           { "url": "https://www.nintendo.com/id/news/article/6pwdGEWh9oDzVKrROX5OqB", "label": "Nintendo 官方公告" },
           { "url": "https://www.openstreetmap.org/way/277664694", "label": "商場地圖參考" }
         ]
       },
       "coordinates": [
-        { "name": "Central Park Mall", "area": "雅加達 · 商場參考位置｜UTC+7", "timezone": "Asia/Jakarta", "clockType": "local", "value": "-6.177360, 106.790540" }
+        { "name": "Central Park Mall", "area": "雅加達 · 商場參考位置｜UTC+7", "timezone": "Asia/Jakarta", "clockType": "local", "value": "-6.177360, 106.790540" },
+        { "name": "查亞普拉（Jayapura）", "area": "印尼巴布亞省 · 限時調查社群回報｜UTC+9", "timezone": "Asia/Jayapura", "clockType": "local", "value": "-2.5310356, 140.72157" }
       ]
     },
     {
@@ -2137,6 +2164,17 @@ window.coordinateLibraries = {
         "36.634220, 139.831020",
         "36.572280, 139.887220",
         "36.560770, 139.909490"
+      ]
+    },
+    {
+      "region": "關東",
+      "name": "群馬",
+      "coordinates": [
+        { "stamp": true, "name": "澀川・伊香保纜車", "area": "群馬 · 玩家確認可蓋章", "value": "36.49717728, 138.9192351" },
+        { "stamp": true, "name": "沼田・吹割瀑布步道入口", "area": "群馬 · 玩家確認可蓋章", "value": "36.699986, 139.208649" },
+        { "stamp": true, "name": "長野原・八幡鄉之館", "area": "群馬 · 玩家確認可蓋章", "value": "36.547169, 138.684549" },
+        { "name": "館林（待核驗）", "area": "群馬 · 玩家回報為道館，蓋章待核驗", "value": "36.241375, 139.55104" },
+        { "name": "下仁田（待核驗）", "area": "群馬 · 玩家回報為道館，蓋章待核驗", "value": "36.210725, 138.787017" }
       ]
     },
     {
@@ -2616,6 +2654,9 @@ window.coordinateLibraries = {
       "region": "九州・沖繩",
       "name": "沖繩",
       "coordinates": [
+        { "name": "國頭（待核驗）", "area": "沖繩 · 玩家回報為道館，蓋章待核驗", "value": "26.872162, 128.264672" },
+        { "name": "大宜味（待核驗）", "area": "沖繩 · 玩家回報為道館，蓋章待核驗", "value": "26.661031, 128.101938" },
+        { "name": "北大東（待核驗）", "area": "沖繩 · 玩家回報為道館，蓋章待核驗", "value": "25.9438166, 131.3275072" },
         "26.227878, 127.301424",
         "26.436181, 127.826113",
         "26.373985, 126.788928",
@@ -2637,7 +2678,8 @@ window.coordinateLibraries = {
     },
     {
       "region": "Pokémon GO × ANA 航空合作活動",
-      "name": "Red Pokémon Jet（紅色寶可夢彩繪機）",
+      "name": "ANA 寶可夢彩繪機・紅色｜小火龍",
+      "shareId": "Red Pokémon Jet（紅色寶可夢彩繪機）",
       "event": {
         "period": "2026 年 7 月 28 日 15:00 ～ 2027 年 8 月 31 日 19:00（台灣時間）",
         "endDate": "2027-08-31",
@@ -2659,7 +2701,8 @@ window.coordinateLibraries = {
     },
     {
       "region": "Pokémon GO × ANA 航空合作活動",
-      "name": "綠色機身 第二階段 · 日本當地活動",
+      "name": "ANA 寶可夢彩繪機・綠色｜妙蛙種子",
+      "shareId": "綠色機身 第二階段 · 日本當地活動",
       "event": {
         "period": "2026 年 9 月 18 日 14:00 ～ 2027 年 8 月 31 日 20:00（日本當地時間）",
         "endDate": "2027-08-31",
@@ -2685,6 +2728,41 @@ window.coordinateLibraries = {
         { "name": "石垣空港", "area": "Ishigaki Airport", "value": "24.390790, 124.246080" },
         { "name": "宮古空港", "area": "Miyako Airport", "value": "24.778760, 125.298430" },
         { "name": "那霸空港", "area": "Naha Airport", "value": "26.206490, 127.650620" }
+      ]
+    },
+    {
+      "region": "Pokémon GO × ANA 航空合作活動",
+      "name": "ANA 寶可夢彩繪機・藍色｜傑尼龜",
+      "shareId": "ana-blue-jet-squirtle",
+      "event": {
+        "periodLabel": "EVENT PERIOD / 日本與台灣時間",
+        "period": "日本 2026/12/11 13:00～2027/8/31 20:00；台灣 2026/12/11 12:00～2027/8/31 19:00",
+        "startDateTime": "2026-12-11T13:00:00+09:00",
+        "endDateTime": "2027-08-31T20:00:00+09:00",
+        "description": "ANA 聯名第三階段：傑尼龜於日本 7 座指定機場的活動道館登場。",
+        "detailLabel": "團體戰與限時調查",
+        "bullets": [
+          "在指定道館打贏並成功捕捉傑尼龜，必定附帶藍色彩繪機地點背卡，也有機會遇見異色。",
+          "每位訓練家每天每座道館可參加一次；首日後依一般團體戰時段開放。",
+          "第三階段限時調查可在任一指定機場領取一次，領取後 3 天到期，不受前兩階段的領取紀錄影響。"
+        ],
+        "notice": "下方為補充的機場參考座標，尚未核實是否為活動道館位置，請以遊戲內顯示為準。",
+        "image": "assets/Events/ana-blue-jet-squirtle.png",
+        "imageAlt": "傑尼龜與 ANA 藍色寶可夢彩繪機地點背卡",
+        "imageCaption": "ANA 藍色寶可夢彩繪機・傑尼龜地點背卡",
+        "sources": [
+          { "url": "https://pokemongo.com/ja/news/2026_ana_blue", "label": "Pokémon GO 日本官方公告" },
+          { "url": "https://www.threads.com/share/HYdLYqFt0", "label": "Threads 補充文獻" }
+        ]
+      },
+      "coordinates": [
+        { "name": "中部國際機場", "area": "NGO · 機場參考點", "value": "34.8598, 136.8147" },
+        { "name": "能登機場", "area": "NTQ · 機場參考點", "value": "37.2955, 136.9575" },
+        { "name": "廣島機場", "area": "HIJ · 機場參考點", "value": "34.4399, 132.9192" },
+        { "name": "岡山機場", "area": "OKJ · 機場參考點", "value": "34.7602, 133.8533" },
+        { "name": "伊丹機場", "area": "ITM · 機場參考點", "value": "34.7902, 135.4425" },
+        { "name": "關西國際機場", "area": "KIX · 機場參考點", "value": "34.4351, 135.2445" },
+        { "name": "神戶機場", "area": "UKB · 機場參考點", "value": "34.6369, 135.2284" }
       ]
     },
     {
@@ -2896,6 +2974,36 @@ window.coordinateLibraries = {
   ],
   "korea": [
     {
+      "region": "韓國光州限定活動 · 國立光州科學博物館",
+      "name": "寶可夢化石博物館 · 韓國光州",
+      "shareId": "gwangju-fossil-museum-2026",
+      "event": {
+        "periodLabel": "EVENT PERIOD / 韓國與台灣時間",
+        "period": "2026 年 12 月 18 日～2027 年 8 月 31 日 · 韓國每日 09:00～18:00／台灣每日 08:00～17:00",
+        "startDateTime": "2026-12-18T09:00:00+09:00",
+        "endDateTime": "2027-08-31T18:00:00+09:00",
+        "description": "國立光州科學博物館周邊的免費在地遊戲活動。遊戲活動從 12 月 18 日開始，實體展覽從 12 月 19 日開始。",
+        "detailLabel": "團體戰、調查與活動加碼",
+        "bullets": [
+          "一星團體戰：挖掘員皮卡丘，每座道館每天僅有 1 場一星團體戰。",
+          "超級團體戰：超級化石翼龍。活動團體戰不能使用遠距團體戰入場券。",
+          "田野調查與免費限時調查均可遇見挖掘員皮卡丘；限時調查另有化石翼龍超級能量、星星沙子與道具。",
+          "收藏家挑戰可遇見化石翼龍並獲得化石翼龍超級能量。",
+          "野外出現多種化石寶可夢；誘餌模組持續 3 小時，旋轉補給站或道館照片轉盤有機會獲得活動貼紙。",
+          "GO 隨拍每日最多 5 次驚喜相遇：台灣 08:00～12:30 為寶寶暴龍，12:30～17:00 為冰雪龍。"
+        ],
+        "notice": "已領取的免費限時調查須於 2027 年 9 月 30 日韓國時間 20:00（台灣時間 19:00）前完成並領取獎勵。下方為場館參考座標。",
+        "sourceUrl": "https://pokemongo.com/news/ko-fossil-museum",
+        "sourceLabel": "Pokémon GO 官方公告",
+        "image": "assets/Events/gwangju-fossil-museum-2026.png",
+        "imageAlt": "韓國光州寶可夢化石博物館活動資訊圖",
+        "imageCaption": "韓國光州 · 寶可夢化石博物館"
+      },
+      "coordinates": [
+        { "name": "國立光州科學博物館", "area": "韓國 · 光州", "value": "35.23001, 126.84985", "timezone": "Asia/Seoul", "clockType": "local" }
+      ]
+    },
+    {
       "region": "韓國限定活動 · 首爾鐘路區與中區部分地區",
       "name": "橘色韓服皮卡丘",
       "event": {
@@ -3084,11 +3192,18 @@ window.coordinateLibraries = {
         "resultGroups": [
           { "mode": "raid", "label": "團體戰", "targets": ["化石博物館皮卡丘"] }
         ],
+        "periodLabel": "EVENT PERIOD / 芝加哥當地日期",
         "period": "2026 年 5 月 22 日 ～ 2027 年 4 月 11 日",
+        "startDate": "2026-05-22",
         "endDate": "2027-04-11",
-        "description": "美國芝加哥化石博物館皮卡丘活動座標。",
-        "detailLabel": "活動地點",
-        "detail": "芝加哥博物館園區限定活動。",
+        "description": "美國芝加哥菲爾德自然史博物館（Field Museum）周邊限定的免費遊戲活動。",
+        "detailLabel": "團體戰與調查",
+        "bullets": [
+          "現場團體戰可遇見挖掘員皮卡丘與超級化石翼龍。",
+          "活動田野調查與限時調查也可遇見挖掘員皮卡丘；野外會出現多種化石寶可夢。"
+        ],
+        "sourceUrl": "https://pokemongo.com/en/news/pgo-pokemon-fossil-musuem-chicago-2026",
+        "sourceLabel": "Pokémon GO 官方公告",
         "image": "assets/chicago-fossil-museum-pikachu.png",
         "imageAlt": "化石博物館皮卡丘特殊背景卡參考圖片",
         "imageCaption": "芝加哥化石博物館皮卡丘特殊背景卡"
@@ -3234,6 +3349,16 @@ window.coordinateLibraries = {
 window.coordinateLibraries.events.unshift(window.coordinateLibraries.indonesia.find(
   ({shareId}) => shareId === "pikachus-indonesia-journey-jakarta-2026"
 ));
+
+window.coordinateLibraries.us.unshift(window.coordinateLibraries.events.find(
+  ({shareId}) => shareId === "colts-pokemon-go-2027"
+));
+
+window.coordinateLibraries.events.unshift(
+  window.coordinateLibraries.japan.find(({shareId}) => shareId === "ana-blue-jet-squirtle"),
+  window.coordinateLibraries.korea.find(({shareId}) => shareId === "gwangju-fossil-museum-2026"),
+  window.coordinateLibraries.us.find(({name}) => name === "化石博物館皮卡丘")
+);
 
 window.coordinateEvents = {
   "uk": {
