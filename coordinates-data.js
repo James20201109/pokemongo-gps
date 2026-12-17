@@ -3355,7 +3355,6 @@ window.coordinateLibraries.us.unshift(window.coordinateLibraries.events.find(
 ));
 
 window.coordinateLibraries.events.unshift(
-  window.coordinateLibraries.japan.find(({shareId}) => shareId === "ana-blue-jet-squirtle"),
   window.coordinateLibraries.korea.find(({shareId}) => shareId === "gwangju-fossil-museum-2026"),
   window.coordinateLibraries.us.find(({name}) => name === "化石博物館皮卡丘")
 );
