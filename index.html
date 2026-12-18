@@ -7,7 +7,7 @@
   <meta name="description" content="日本、韓國、歐洲、印尼、英國與美國活動 GPS 座標快速搜尋及一鍵複製工具。">
   <title>GEO//PULSE 座標終端</title>
   <link rel="icon" href="favicon.ico" sizes="any">
-  <link rel="stylesheet" href="style.css?v=20261130-3">
+  <link rel="stylesheet" href="style.css?v=20261218-1">
 </head>
 <body>
   <div class="noise" aria-hidden="true"></div>
@@ -457,6 +457,7 @@
         <button id="gym-counter-copy-current" type="button">複製目前對象</button>
         <button id="gym-counter-copy-all" type="button">複製全部分類</button>
         <button id="gym-counter-transfer-open" type="button" disabled>跨裝置轉移戰果</button>
+        <button id="gym-counter-album-open" type="button">戰果相簿</button>
       </div>
       <div class="gym-counter-actions">
         <button id="gym-counter-undo" type="button">復原上一步</button>
@@ -497,6 +498,15 @@
       <div class="gym-counter-copy-options">
         <button type="button" data-copy-target-scope="selected"></button>
         <button type="button" data-copy-target-scope="all"></button>
+        <button id="gym-counter-copy-custom" type="button" aria-expanded="false" aria-controls="gym-counter-copy-selection" hidden>勾選對象</button>
+      </div>
+      <div id="gym-counter-copy-selection" class="gym-counter-copy-options" hidden>
+        <fieldset class="event-results-group">
+          <legend>選擇要複製的戰果</legend>
+          <label><input id="gym-counter-copy-select-all" type="checkbox"> 全選</label>
+          <div id="gym-counter-copy-groups"></div>
+        </fieldset>
+        <button id="gym-counter-copy-confirm" type="button" disabled>複製所選對象（0）</button>
       </div>
       <p id="gym-counter-copy-note" role="status">沒有戰果的對象會略過。</p>
     </div>
@@ -508,7 +518,7 @@
         <button class="filter-modal-close" aria-label="關閉刪除確認">×</button>
         <h2 id="gym-counter-delete-title">刪除統計對象</h2>
         <p class="gym-counter-delete-target" id="gym-counter-delete-target"></p>
-        <p class="filter-modal-note" id="gym-counter-delete-note">對象名稱、戰果與復原紀錄都會永久移除。其他對象不受影響。</p>
+        <p class="filter-modal-note" id="gym-counter-delete-note">對象名稱、戰果、復原紀錄與本機相簿照片都會永久移除。請先下載照片備份。其他對象不受影響。</p>
         <div class="gym-counter-delete-actions">
           <button value="cancel" autofocus>取消</button>
           <button id="gym-counter-delete-confirm" type="button">確認刪除</button>
@@ -584,6 +594,47 @@
       </div>
     </div>
   </dialog>
-  <script src="script.js?v=20261211-6"></script>
+  <dialog class="filter-modal gym-counter-modal" id="gym-counter-album" aria-labelledby="gym-counter-album-title">
+    <div class="filter-modal-panel">
+      <form method="dialog"><button class="filter-modal-close" aria-label="關閉戰果相簿">×</button></form>
+      <h2 id="gym-counter-album-title">戰果相簿</h2>
+      <p id="gym-counter-album-target"></p>
+      <p class="filter-modal-note">照片僅儲存在此瀏覽器，不會上傳。建議定期下載原圖備份。</p>
+      <input id="gym-counter-album-files" type="file" accept="image/*" multiple hidden>
+      <input id="gym-counter-album-camera" type="file" accept="image/*" capture="environment" hidden>
+      <div class="gym-counter-share-actions album-actions">
+        <button id="gym-counter-album-take-photo" type="button">拍攝照片</button>
+        <button id="gym-counter-album-add" type="button">＋新增圖片</button>
+        <button id="gym-counter-album-download-all" type="button">下載全部 ZIP</button>
+        <button id="gym-counter-album-download-selected" type="button">下載所選</button>
+        <button id="gym-counter-album-delete" type="button">刪除所選</button>
+      </div>
+      <div id="gym-counter-album-delete-check" class="album-confirm" hidden>
+        <p id="gym-counter-album-delete-note"></p>
+        <div class="gym-counter-share-actions">
+          <button id="gym-counter-album-delete-cancel" type="button">取消</button>
+          <button id="gym-counter-album-delete-confirm" type="button">確認刪除</button>
+        </div>
+      </div>
+      <p role="status" id="gym-counter-album-status"></p>
+      <label class="album-select"><input id="gym-counter-album-all" type="checkbox"> 全選照片</label>
+      <div id="gym-counter-album-grid" class="album-grid"></div>
+    </div>
+  </dialog>
+  <dialog class="filter-modal gym-counter-modal" id="gym-counter-album-view" aria-labelledby="gym-counter-album-view-title">
+    <div class="filter-modal-panel">
+      <form method="dialog"><button class="filter-modal-close" aria-label="關閉照片">×</button></form>
+      <h2 id="gym-counter-album-view-title">照片預覽</h2>
+      <img id="gym-counter-album-image" class="album-full-image" alt="戰果照片">
+      <p id="gym-counter-album-caption"></p>
+      <div class="gym-counter-share-actions">
+        <button id="gym-counter-album-prev" type="button">← 上一張</button>
+        <button id="gym-counter-album-next" type="button">下一張 →</button>
+        <button id="gym-counter-album-download-image" type="button">下載原圖</button>
+      </div>
+    </div>
+  </dialog>
+  <script src="gym-album.js?v=20261218-2"></script>
+  <script src="script.js?v=20261218-3"></script>
 </body>
 </html>

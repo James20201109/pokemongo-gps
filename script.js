@@ -457,6 +457,96 @@ function getGymCounterCopyEntries(modes, allTargets) {
   });
 }
 
+function setupGymCounterCopySelection(dialog, modes, allModes) {
+  const toggle = dialog.querySelector("#gym-counter-copy-custom");
+  const panel = dialog.querySelector("#gym-counter-copy-selection");
+  const all = dialog.querySelector("#gym-counter-copy-select-all");
+  const groups = dialog.querySelector("#gym-counter-copy-groups");
+  const confirm = dialog.querySelector("#gym-counter-copy-confirm");
+  const entries = getGymCounterCopyEntries(modes, true);
+  const choices = [];
+  const groupSelections = [];
+
+  panel.hidden = true;
+  toggle.hidden = !allModes;
+  toggle.disabled = !entries.length;
+  toggle.setAttribute("aria-expanded", "false");
+  toggle.textContent = `勾選對象（${entries.length}）`;
+  groups.replaceChildren();
+
+  function updateSelection() {
+    const selected = choices.filter(({box}) => box.checked).length;
+    all.disabled = !choices.length;
+    all.checked = selected > 0 && selected === choices.length;
+    all.indeterminate = selected > 0 && selected < choices.length;
+    for (const {box, items} of groupSelections) {
+      const count = items.filter((item) => item.box.checked).length;
+      box.disabled = !items.length;
+      box.checked = count > 0 && count === items.length;
+      box.indeterminate = count > 0 && count < items.length;
+    }
+    confirm.disabled = selected === 0;
+    confirm.textContent = `複製所選對象（${selected}）`;
+  }
+
+  if (allModes) {
+    for (const mode of modes) {
+      const field = document.createElement("fieldset");
+      field.className = "event-results-group";
+      const heading = document.createElement("legend");
+      const groupEntries = entries.filter((entry) => entry.mode === mode);
+      heading.textContent = `${gymCounterModes[mode].label}（${groupEntries.length}）`;
+      field.append(heading);
+      if (!groupEntries.length) field.append("目前沒有戰果");
+      const groupBox = document.createElement("input");
+      groupBox.type = "checkbox";
+      const groupLabel = document.createElement("label");
+      groupLabel.append(groupBox, ` 全選${gymCounterModes[mode].label}`);
+      const items = [];
+      if (groupEntries.length) {
+        const row = document.createElement("div");
+        row.append(groupLabel);
+        field.append(row);
+        groupSelections.push({box: groupBox, items});
+        groupBox.addEventListener("change", () => {
+          items.forEach(({box}) => { box.checked = groupBox.checked; });
+          updateSelection();
+        });
+      }
+      for (const entry of groupEntries) {
+        const {target} = entry;
+        const total = gymCounterTotalKeys.reduce((sum, key) => sum + target.counter[key], 0);
+        const wrapper = document.createElement("div");
+        const label = document.createElement("label");
+        const box = document.createElement("input");
+        box.type = "checkbox";
+        box.addEventListener("change", updateSelection);
+        label.append(box, ` ${target.name} · ${total} 場${target.counter.perfectIv ? ` · IV100 ×${target.counter.perfectIv}` : ""}`);
+        wrapper.append(label);
+        field.append(wrapper);
+        const choice = {box, entry};
+        choices.push(choice);
+        items.push(choice);
+      }
+      groups.append(field);
+    }
+  }
+  updateSelection();
+  toggle.onclick = () => {
+    panel.hidden = !panel.hidden;
+    toggle.setAttribute("aria-expanded", String(!panel.hidden));
+    if (!panel.hidden) all.focus();
+  };
+  all.onchange = () => {
+    choices.forEach(({box}) => { box.checked = all.checked; });
+    updateSelection();
+  };
+  confirm.onclick = () => {
+    const selected = choices.filter(({box}) => box.checked).map(({entry}) => entry);
+    if (selected.length) copyGymCounterEntries(selected);
+  };
+}
+
 function openGymCounterCopyDialog(allModes) {
   const dialog = elements.gymCounterCopyDialog;
   const modes = allModes ? Object.keys(gymCounterModes) : [gymCounter.activeMode];
@@ -471,6 +561,7 @@ function openGymCounterCopyDialog(allModes) {
     button.disabled = entries.length === 0;
     button.onclick = () => copyGymCounterEntries(entries);
   });
+  setupGymCounterCopySelection(dialog, modes, allModes);
   dialog.showModal();
 }
 
@@ -760,7 +851,7 @@ function openGymCounterTargetForm(rename) {
   if (rename) input.select();
 }
 
-function saveGymCounterTargetName(event) {
+async function saveGymCounterTargetName(event) {
   event.preventDefault();
   const input = elements.gymCounterTargetName;
   const name = input.value.trim().normalize("NFC");
@@ -771,7 +862,19 @@ function saveGymCounterTargetName(event) {
     input.reportValidity();
     return;
   }
-  if (edited) edited.name = name;
+  if (edited) {
+    const submit = elements.gymCounterTargetSubmit;
+    if (submit.disabled) return;
+    submit.disabled = true;
+    try {
+      await window.gymAlbum.rename(gymCounter.activeMode, edited.name, name);
+    } catch {
+      input.setCustomValidity("無法移動本機相簿，請稍後再試。");
+      input.reportValidity();
+      return;
+    } finally { submit.disabled = false; }
+    edited.name = name;
+  }
   else group.targets.push({name, counter: createEmptyGymCounterMode()});
   selectGymCounterTarget(name);
   elements.gymCounterTarget.focus();
@@ -782,13 +885,23 @@ const gymCounterDeleteDialog = document.querySelector("#gym-counter-delete-dialo
 function openGymCounterDeleteDialog() {
   const mode = gymCounterModes[gymCounter.activeMode].label;
   document.querySelector("#gym-counter-delete-target").textContent = `${mode}・${selectedGymCounterTarget().name}`;
+  document.querySelector("#gym-counter-delete-note").textContent = "對象名稱、戰果、復原紀錄與本機相簿照片都會永久移除。請先下載照片備份。其他對象不受影響。";
   gymCounterDeleteDialog.showModal();
 }
 
-function deleteGymCounterTarget() {
+async function deleteGymCounterTarget() {
   const group = gymCounter.modes[gymCounter.activeMode];
   const target = selectedGymCounterTarget();
   if (!gymCounterDeleteDialog.open) return;
+  const confirm = document.querySelector("#gym-counter-delete-confirm");
+  if (confirm.disabled) return;
+  confirm.disabled = true;
+  try {
+    await window.gymAlbum.remove(gymCounter.activeMode, target.name);
+  } catch {
+    document.querySelector("#gym-counter-delete-note").textContent = "無法刪除本機相簿，戰果與照片均未清除。請重試。";
+    return;
+  } finally { confirm.disabled = false; }
   gymCounterDeleteDialog.close();
   const index = group.targets.indexOf(target);
   group.targets.splice(index, 1);
@@ -3144,6 +3257,9 @@ document.querySelector("#raid-light-form").addEventListener("submit", (event) =>
 setupGymTransfer();
 elements.gymCounterCopyCurrent.addEventListener("click", () => openGymCounterCopyDialog(false));
 elements.gymCounterCopyAll.addEventListener("click", () => openGymCounterCopyDialog(true));
+document.querySelector("#gym-counter-album-open").addEventListener("click", () => {
+  window.gymAlbum.open(gymCounter.activeMode, selectedGymCounterTarget().name, gymCounterModes[gymCounter.activeMode].label);
+});
 elements.gymCounterReset.addEventListener("click", resetGymCounter);
 elements.gymCounterResetAll.addEventListener("click", resetAllGymCounters);
 elements.backToTop.addEventListener("click", scrollBackToTop);

@@ -574,6 +574,19 @@ footer { display:flex;align-items:center;justify-content:space-between;gap:30px;
 .gym-counter-copy-options button { min-height:44px;padding:8px 12px;border:1px solid #31565c;background:#0b1519;color:var(--cyan);font:inherit;cursor:pointer;overflow-wrap:anywhere; }
 .gym-counter-copy-options button:focus-visible { outline:2px solid var(--cyan);outline-offset:2px; }
 .gym-counter-copy-options button:disabled { opacity:.45;cursor:not-allowed; }
+.album-grid { display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:10px;margin-top:12px; }
+.album-card { min-width:0;display:grid;gap:8px;padding:8px;border:1px solid #31565c;background:#0b1519; }
+.album-card label,.album-select { cursor:pointer;font-size:.85rem; }
+.album-card input,.album-select input { accent-color:var(--cyan); }
+.album-card button { min-width:0;min-height:36px;border:1px solid #31565c;background:#0b1519;color:var(--cyan);font:inherit;cursor:pointer; }
+.album-card .album-thumb { aspect-ratio:1;overflow:hidden;padding:0;background:#05090c; }
+.album-thumb img { width:100%;height:100%;display:block;object-fit:contain; }
+.album-full-image { display:block;width:100%;max-height:60dvh;object-fit:contain;background:#05090c;touch-action:pan-y; }
+.album-actions button:disabled,#gym-counter-album-view button:disabled { opacity:.45;cursor:not-allowed; }
+#gym-counter-album-delete,#gym-counter-album-delete-confirm { color:#ffa0ac;border-color:#ab5b67; }
+.album-confirm { margin-top:12px;padding:12px;border:1px solid #ab5b67;background:#241317; }
+#gym-counter-album-target { color:var(--cyan);overflow-wrap:anywhere; }
+#gym-counter-album-status,#gym-counter-album-caption { margin:10px 0;overflow-wrap:anywhere;font-size:.85rem; }
 #gym-counter-copy-note { font-size:.875rem; }
 .gym-counter-delete-target { padding:12px 14px;border-left:3px solid #ff5265;background:rgba(255,82,101,.08);color:#ffd6dc;font-weight:700;overflow-wrap:anywhere; }
 .gym-counter-delete-actions { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px; }
