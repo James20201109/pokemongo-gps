@@ -2352,6 +2352,7 @@ function makeCoordinateButton(coordinate, index, groupEndDate, key, sourceCountr
     ? `assets/pokemon_go_national_trust_2026/${coordinate.name}.jpg`
     : "";
   const coordinateImage = typeof coordinate === "object" ? coordinate.image || nationalTrustImage : "";
+  const gymPreview = typeof coordinate === "object" ? coordinate.gymPreview : "";
   const raidTimeState = raid ? raidTimeStatus(coordinate.timezone) : "closed";
   const moonlightTimeState = moonlight && !expired ? moonlightStatus(coordinate.timezone) : "idle";
   const sparkleTimeState = sparkle && !expired ? sparkleStatus(coordinate.timezone) : "idle";
@@ -2380,7 +2381,7 @@ function makeCoordinateButton(coordinate, index, groupEndDate, key, sourceCountr
     button.title = venueEventLive ? "Pokémon Night Out 活動進行中" : "Pokémon Night Out 目前尚未開始或已結束";
   }
   const label = typeof coordinate === "object"
-    ? `<span class="coordinate-label"><b>${coordinate.name}${raid ? ` <span class="raid-countdown">(${raidCountdown(coordinate.timezone)})</span>` : ""}</b><small>${coordinate.area}</small>${raid || moonlight || sparkle || localClockOnly ? `<small class="local-clock">◷ 當地 ${localTime(coordinate.timezone)}</small>` : ""}</span>`
+    ? `<span class="coordinate-label"><b>${gymPreview ? '<span class="gym-density-icon" title="道館密集示意圖" aria-label="道館密集示意圖">🏟️</span> ' : ""}${coordinate.name}${raid ? ` <span class="raid-countdown">(${raidCountdown(coordinate.timezone)})</span>` : ""}</b><small>${coordinate.area}</small>${raid || moonlight || sparkle || localClockOnly ? `<small class="local-clock">◷ 當地 ${localTime(coordinate.timezone)}</small>` : ""}</span>`
     : "";
   const status = expired ? `<em class="expired-label">EXPIRED</em>` : "";
   const copiedStatus = `<em class="copied-label">✓ 已複製</em>`;
@@ -2393,7 +2394,35 @@ function makeCoordinateButton(coordinate, index, groupEndDate, key, sourceCountr
     : "";
   button.innerHTML = `<span>${String(index + 1).padStart(2, "0")}</span>${label}<strong>${value}</strong>${coordinatePreview}${status}${copiedStatus}${raidStatus}${moonlightStatusLabel}${sparkleStatusLabel}${venueEventStatusLabel}<i>⧉</i>`;
   button.setAttribute("aria-label", `複製${typeof coordinate === "object" ? ` ${coordinate.name}` : ""}座標 ${value}`);
+  if (gymPreview) {
+    const icon = button.querySelector(".gym-density-icon");
+    const preview = document.createElement("img");
+    preview.className = "gym-density-preview";
+    preview.src = gymPreview;
+    preview.alt = `${coordinate.name} 道館密集示意圖`;
+    preview.hidden = true;
+    button.append(preview);
+    icon.addEventListener("pointerenter", (event) => {
+      if (event.pointerType === "touch") return;
+      preview.hidden = false;
+      button.classList.add("gym-density-preview-open");
+    });
+    icon.addEventListener("pointerleave", () => {
+      preview.hidden = true;
+      button.classList.remove("gym-density-preview-open");
+    });
+    button.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" && event.shiftKey) {
+        event.preventDefault();
+        openImageModal(gymPreview, preview.alt, `${coordinate.name} · 道館密集示意圖`);
+      }
+    });
+  }
   button.addEventListener("click", async (event) => {
+    if (gymPreview && event.target.closest(".gym-density-icon")) {
+      openImageModal(gymPreview, `${coordinate.name} 道館密集示意圖`, `${coordinate.name} · 道館密集示意圖`);
+      return;
+    }
     if (coordinateImage && event.target.closest(".coordinate-thumb")) {
       openImageModal(coordinateImage, `${coordinate.name} 背景圖片`, `${coordinate.name} · ${coordinate.area}`);
       return;

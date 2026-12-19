@@ -3281,6 +3281,7 @@ window.coordinateLibraries = {
         { "name": "洛迪花園", "area": "印度 · 新德里｜台灣 16:30–19:30", "timezone": "Asia/Kolkata", "start": "16:30", "end": "19:30", "value": "28.592900, 77.220600" },
         { "name": "馬律市中心", "area": "馬爾地夫｜台灣 17:00–20:00", "timezone": "Indian/Maldives", "start": "17:00", "end": "20:00", "value": "4.172500, 73.508900" },
         { "name": "迪拜碼頭", "area": "阿拉伯聯合大公國｜台灣 18:00–21:00", "timezone": "Asia/Dubai", "start": "18:00", "end": "21:00", "value": "25.076600, 55.132800" },
+        { "name": "麥地那", "area": "沙烏地阿拉伯 · 麥地那｜台灣 19:00–22:00", "timezone": "Asia/Riyadh", "start": "19:00", "end": "22:00", "value": "24.458922,39.584403", "gymPreview": "assets/raid-medina-gym-density.png" },
         { "name": "卡扎里公園", "area": "希臘 · 拉里薩｜台灣 19:00–22:00", "timezone": "Europe/Athens", "start": "19:00", "end": "22:00", "value": "39.641800, 22.413300" },
         { "name": "化學公園", "area": "西班牙 · 札拉戈沙｜台灣 20:00–23:00", "timezone": "Europe/Madrid", "start": "20:00", "end": "23:00", "value": "41.661900, -0.893500" },
         { "name": "國會廣場", "area": "英國 · 倫敦｜台灣 21:00–翌日 00:00", "timezone": "Europe/London", "start": "21:00", "end": "00:00", "value": "51.500700, -0.125800" },
