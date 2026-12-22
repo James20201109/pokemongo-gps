@@ -1008,6 +1008,68 @@ function openEventResultTarget(mode, name) {
   elements.gymCounterTargetName.select();
 }
 
+function buildEventDexText(targets) {
+  return [...new Map(targets.map(target => [target.id, target])).values()]
+    .flatMap(({name, id}) => [name, id]).join(",");
+}
+
+function openEventDexPicker(group) {
+  const dialog = document.querySelector("#event-dex-modal");
+  const all = document.querySelector("#event-dex-all");
+  const container = document.querySelector("#event-dex-groups");
+  const output = document.querySelector("#event-dex-output");
+  const copy = document.querySelector("#event-dex-copy");
+  const status = document.querySelector("#event-dex-status");
+  const choices = [];
+  document.querySelector("#event-dex-name").textContent = group.name;
+  status.textContent = "";
+  container.replaceChildren();
+  function update() {
+    const targets = choices.filter(({box}) => box.checked).map(({target}) => target);
+    all.checked = targets.length > 0 && targets.length === choices.length;
+    all.indeterminate = targets.length > 0 && targets.length < choices.length;
+    output.value = buildEventDexText(targets);
+    copy.disabled = !targets.length;
+    copy.textContent = `複製所選編號（${new Set(targets.map(t => t.id)).size}）`;
+    status.textContent = "";
+  }
+  for (const {label, targets} of group.event.dexGroups) {
+    const field = document.createElement("fieldset");
+    field.className = "event-results-group";
+    const title = document.createElement("legend");
+    title.textContent = label;
+    field.append(title);
+    for (const target of targets) {
+      const row = document.createElement("div");
+      const item = document.createElement("label");
+      const box = document.createElement("input");
+      box.type = "checkbox";
+      box.addEventListener("change", () => {
+        choices.filter(choice => choice.target.id === target.id).forEach(choice => { choice.box.checked = box.checked; });
+        update();
+      });
+      item.append(box, ` ${target.name} · ${target.id}`);
+      row.append(item);
+      field.append(row);
+      choices.push({box, target});
+    }
+    container.append(field);
+  }
+  all.onchange = () => {
+    choices.forEach(({box}) => { box.checked = all.checked; });
+    update();
+  };
+  copy.onclick = async () => {
+    if (!output.value) return;
+    try {
+      await copyText(output.value, "寶可夢名稱與編號", dialog);
+      status.textContent = "已複製所選寶可夢名稱與編號。";
+    } catch { status.textContent = "複製失敗，請手動選取輸出文字。"; }
+  };
+  update();
+  dialog.showModal();
+}
+
 function openEventResultPicker(group) {
   const groups = group.event.resultGroups;
   if (groups.length === 1 && groups[0].targets.length === 1 && Object.hasOwn(gymCounterModes, groups[0].mode)) {
@@ -2693,11 +2755,14 @@ function render() {
     }];
     const resultControl = resultGroups?.length
       ? `<button class="other-event-toggle group-record-result" type="button" aria-haspopup="dialog">${group.event && eventNewsStatus(group.event) === "expired" ? "補記戰果" : "記錄戰果"}</button>` : "";
+    const dexControl = group.event?.dexGroups?.length
+      ? '<button class="other-event-toggle group-copy-dex" type="button" aria-haspopup="dialog">複製編號</button>' : "";
     const hasGroupImage = group.referenceImage || group.event?.images?.some((image) => image.src)
       || group.event?.image || (group.coordinates || []).some((coordinate) => coordinate?.image);
     const imageHint = activeCountry === "japan" && hasGroupImage
       ? ' <span role="img" aria-label="有圖片" title="有圖片">🖼️</span>' : "";
-    section.innerHTML = `<header>${region}${groupStamp}<h3>${group.name}${imageHint}</h3>${collapseControl}${favoriteControl}${shareControl}${resultControl}${otherControl}${groupSource}<b>${matches.length.toString().padStart(2, "0")}</b></header>`;
+    section.innerHTML = `<header>${region}${groupStamp}<h3>${group.name}${imageHint}</h3>${collapseControl}${favoriteControl}${shareControl}${dexControl}${resultControl}${otherControl}${groupSource}<b>${matches.length.toString().padStart(2, "0")}</b></header>`;
+    section.querySelector(".group-copy-dex")?.addEventListener("click", () => openEventDexPicker(group));
     section.querySelector(".group-record-result")?.addEventListener("click", () => openEventResultPicker({name: group.name, event: {resultGroups}}));
     section.querySelector(".group-move-event")?.addEventListener("click", () => {
       if (otherEvent) otherEventIds.delete(groupShareId);

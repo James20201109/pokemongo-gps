@@ -526,7 +526,7 @@
       </form>
     </div>
   </dialog>
-  <script src="coordinates-data.js?v=20261219-1"></script>
+  <script src="coordinates-data.js?v=20261222-1"></script>
   <script src="friends-data.js?v=20261007-1"></script>
   <script src="assets/vendor/qrious-4.0.2.min.js"></script>
   <dialog class="filter-modal monthly-highlights-modal" id="raid-light-modal" aria-labelledby="raid-light-title">
@@ -569,6 +569,19 @@
       <h2 id="event-results-title">選擇戰果對象</h2>
       <p class="filter-modal-note" id="event-results-name"></p>
       <div id="event-results-groups"></div>
+    </div>
+  </dialog>
+  <dialog class="filter-modal gym-counter-modal" id="event-dex-modal" aria-labelledby="event-dex-title">
+    <div class="filter-modal-panel">
+      <form method="dialog"><button class="filter-modal-close" aria-label="關閉編號選擇">×</button></form>
+      <h2 id="event-dex-title">複製編號</h2>
+      <p class="filter-modal-note" id="event-dex-name"></p>
+      <label><input type="checkbox" id="event-dex-all"> 全選</label>
+      <div id="event-dex-groups"></div>
+      <p><label for="event-dex-output">輸出預覽</label></p>
+      <textarea id="event-dex-output" readonly rows="3" style="width:100%;box-sizing:border-box"></textarea>
+      <div class="gym-counter-copy-options"><button id="event-dex-copy" type="button" disabled>複製所選編號</button></div>
+      <p id="event-dex-status" role="status"></p>
     </div>
   </dialog>
   <dialog class="filter-modal gym-counter-modal" id="gym-counter-transfer" aria-labelledby="gym-counter-transfer-title">
@@ -635,6 +648,6 @@
     </div>
   </dialog>
   <script src="gym-album.js?v=20261218-2"></script>
-  <script src="script.js?v=20261219-1"></script>
+  <script src="script.js?v=20261222-1"></script>
 </body>
 </html>
